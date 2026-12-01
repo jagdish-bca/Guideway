@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuideWay — Gallery</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar-custom" id="navbar">
+  <a href="index.php" class="navbar-brand-logo">
+    <div class="brand-icon">🌐</div>
+    <span class="brand-text">Guide<span>Way</span></span>
+  </a>
+
+  <form class="search-form" method="POST" action="info.php">
+    <input type="text" name="search_p" placeholder="Search destinations...">
+    <button class="search-btn" type="submit"><i class="bi bi-search"></i></button>
+  </form>
+
+  <ul class="nav-links">
+    <li><a href="index.php">Home</a></li>
+    <li><a href="destination.html">Destination</a></li>
+    <li class="active"><a href="gallery.html">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li id="nav-auth-btn"></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.php"><i class="bi bi-house me-2"></i>Home</a>
+  <a href="destination.html"><i class="bi bi-compass me-2"></i>Destination</a>
+  <a href="gallery.html"><i class="bi bi-images me-2"></i>Gallery</a>
+  <a href="feedback.html"><i class="bi bi-chat-dots me-2"></i>Feedback</a>
+  <a href="#" id="mobile-auth-btn" style="color:#f4a826;font-weight:600;"></a>
+</div>
+
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="page-hero-tag">📷 Visual Journey</div>
+  <h1>Nepal Through<br>Our <span>Lens</span></h1>
+  <p>Browse stunning photography from all seven provinces of Nepal.</p>
+</section>
+
+
+<!-- ===== FILTER BAR ===== -->
+<div class="filter-bar" role="toolbar" aria-label="Filter by region">
+  <button class="filter-btn active" data-filter="all">All Regions</button>
+  <button class="filter-btn" data-filter="sudurpaschim">Sudurpaschim</button>
+  <button class="filter-btn" data-filter="karnali">Karnali</button>
+  <button class="filter-btn" data-filter="bagmati">Bagmati</button>
+  <button class="filter-btn" data-filter="lumbini">Lumbini</button>
+  <button class="filter-btn" data-filter="gandaki">Gandaki</button>
+  <button class="filter-btn" data-filter="janaki">Janaki</button>
+  <button class="filter-btn" data-filter="koshi">Koshi</button>
+</div>
+
+
+<!-- ===== GALLERY ===== -->
+<main class="gallery-wrap" id="galleryWrap">
+
+  <!-- Sudurpaschim -->
+  <section class="gallery-section" data-region="sudurpaschim">
+    <div class="section-header">
+      <span class="section-label-pill">Far West</span>
+      <span class="section-title-text">Sudurpaschim</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/khaptad3.jpg" alt="Khaptad National Park">
+        <div class="photo-label">Khaptad National Park</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/khaptad1.jpg" alt="Khaptad Meadows">
+        <div class="photo-label">Khaptad Meadows</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/khaptad2.jpg" alt="Khaptad Landscape">
+        <div class="photo-label">Khaptad Landscape</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/khaptad4.jpg" alt="Khaptad Hills">
+        <div class="photo-label">Khaptad Hills</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/pachal1.jpg" alt="Pachal View">
+        <div class="photo-label">Pachal View</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Karnali -->
+  <section class="gallery-section" data-region="karnali">
+    <div class="section-header">
+      <span class="section-label-pill">Province 6</span>
+      <span class="section-title-text">Karnali</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/pachal2.jpg" alt="Pachal Daanda">
+        <div class="photo-label">Pachal Daanda</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/rara1.jpg" alt="Rara Lake">
+        <div class="photo-label">Rara Lake</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/rara2.jpg" alt="Rara Landscape">
+        <div class="photo-label">Rara Landscape</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/rara3.jpg" alt="Rara Sunset">
+        <div class="photo-label">Rara Sunset</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/pachal3.jpg" alt="Pachal Village">
+        <div class="photo-label">Pachal Village</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagmati -->
+  <section class="gallery-section" data-region="bagmati">
+    <div class="section-header">
+      <span class="section-label-pill">Province 3</span>
+      <span class="section-title-text">Bagmati</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/ktm1.jpg" alt="Kathmandu Valley">
+        <div class="photo-label">Kathmandu Valley</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/ktm2.jpg" alt="Kathmandu Temple">
+        <div class="photo-label">Kathmandu Temple</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/ktm3.jpg" alt="Kathmandu City">
+        <div class="photo-label">Kathmandu City</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/kalinchowk1.jpg" alt="Kalinchowk">
+        <div class="photo-label">Kalinchowk</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/kalinchowk2.jpg" alt="Kalinchowk Snow">
+        <div class="photo-label">Kalinchowk Snow</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lumbini -->
+  <section class="gallery-section" data-region="lumbini">
+    <div class="section-header">
+      <span class="section-label-pill">Province 5</span>
+      <span class="section-title-text">Lumbini</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/lumbini1.jpg" alt="Lumbini Peace Garden">
+        <div class="photo-label">Lumbini Peace Garden</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/lumbini3.jpg" alt="Lumbini Temple">
+        <div class="photo-label">Lumbini Temple</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/lumbini5.jpg" alt="Lumbini Pond">
+        <div class="photo-label">Lumbini Pond</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/palpa1.jpg" alt="Palpa Tansen">
+        <div class="photo-label">Palpa Tansen</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/palpa2.jpg" alt="Palpa View">
+        <div class="photo-label">Palpa View</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gandaki -->
+  <section class="gallery-section" data-region="gandaki">
+    <div class="section-header">
+      <span class="section-label-pill">Province 4</span>
+      <span class="section-title-text">Gandaki</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/pachal2.jpg" alt="Gandaki Hills">
+        <div class="photo-label">Gandaki Hills</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="./images/destination/pokhara1.jpg" alt="Pokhara Lake">
+        <div class="photo-label">Pokhara Lake</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/manakamana3.jpg" alt="Manakamana Temple">
+        <div class="photo-label">Manakamana Temple</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/manakamana2.jpg" alt="Manakamana Aerial">
+        <div class="photo-label">Manakamana Aerial</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/tilicho2.jpg" alt="Tilicho Lake">
+        <div class="photo-label">Tilicho Lake</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Janaki / Madhesh -->
+  <section class="gallery-section" data-region="janaki">
+    <div class="section-header">
+      <span class="section-label-pill">Madhesh</span>
+      <span class="section-title-text">Janaki</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/janaki2.jpg" alt="Janaki Temple">
+        <div class="photo-label">Janaki Temple</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/janaki1.jpg" alt="Janaki Mandir">
+        <div class="photo-label">Janaki Mandir</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/birgunj2.jpg" alt="Birgunj">
+        <div class="photo-label">Birgunj</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/sagarmatha3.jpg" alt="Sagarmatha">
+        <div class="photo-label">Sagarmatha</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/birgunj1.jpg" alt="Birgunj City">
+        <div class="photo-label">Birgunj City</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Koshi -->
+  <section class="gallery-section" data-region="koshi">
+    <div class="section-header">
+      <span class="section-label-pill">Province 1</span>
+      <span class="section-title-text">Koshi</span>
+      <div class="section-divider"></div>
+      <span class="photo-count">5 photos</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/ilam1.jpg" alt="Ilam Tea Garden">
+        <div class="photo-label">Ilam Tea Garden</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/ilam2.jpg" alt="Ilam Hills">
+        <div class="photo-label">Ilam Hills</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/koshi1.jpg" alt="Koshi River">
+        <div class="photo-label">Koshi River</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/sagarmatha2.jpg" alt="Everest Base Camp">
+        <div class="photo-label">Everest Base Camp</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="images/destination/bulbule1.jpg" alt="Bulbule Lake">
+        <div class="photo-label">Bulbule Lake</div>
+        <div class="zoom-icon"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty state message -->
+  <div class="empty-state" id="emptyState">
+    <i class="bi bi-images"></i>
+    <p>No photos found for this region.</p>
+  </div>
+
+</main>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand">Guide<span>Way</span></div>
+        <p class="footer-tagline">Your trusted companion for exploring Nepal's wonders.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/" class="social-link" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" class="social-link" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/" class="social-link" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff;margin-bottom:16px;font-family:'Playfair Display',serif;">Quick Links</h5>
+        <div class="footer-links">
+          <a href="index.php">Home</a>
+          <a href="destination.html">Destinations</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="feedback.html">Feedback</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff;margin-bottom:16px;font-family:'Playfair Display',serif;">Contact Us</h5>
+        <div class="contact-info">
+          <p>Ishwor Bist — <a href="mailto:ishworbist@example.com">ishworbist99@gmail.com</a></p>
+          <p>Jagdish Bhatt — <a href="mailto:jagdishbhatt@example.com">jagdishbhatt140@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2025 GuideWay. All rights reserved.</span>
+      <span>Made with ❤️ for Nepal</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-prev" onclick="lightboxNav(-1)" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+  <button class="lb-next" onclick="lightboxNav(1)" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="" style="transition: opacity 0.15s;">
+    <div class="lightbox-caption" id="lb-caption"></div>
+  </div>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <i class="bi bi-chevron-up"></i>
+</button>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ===================================================
+  AUTH
+=================================================== */
+function isLoggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true'; 
+  }
+
+function logout() {
+  sessionStorage.removeItem('isLoggedIn');
+  sessionStorage.removeItem('username');
+  window.location.href = 'logout.php';
+}
+
+function renderAuthBtn() {
+  const d = document.getElementById('nav-auth-btn');
+  const m = document.getElementById('mobile-auth-btn');
+  const signinUrl = 'signin.php?redirect=gallery.html';
+  if (isLoggedIn()) {
+    const user = sessionStorage.getItem('username') || '';
+    d.innerHTML = `
+      <span style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-right:6px;">
+        <i class="bi bi-person-check" style="color:var(--accent);"></i> ${user}
+      </span>
+      <a href="#" class="btn-auth" onclick="logout();return false;">
+        <i class="bi bi-box-arrow-right"></i>Logout
+      </a>`;
+    m.innerHTML = `<i class="bi bi-box-arrow-right me-2"></i>Logout`;
+    m.onclick = e => { e.preventDefault(); logout(); };
+  } else {
+    d.innerHTML = `<a href="${signinUrl}" class="btn-auth"><i class="bi bi-person"></i>Sign In</a>`;
+    m.innerHTML = `<i class="bi bi-person me-2"></i>Sign In`;
+    m.href = signinUrl;
+  }
+}
+renderAuthBtn();
+
+
+/* ===================================================
+  MOBILE MENU TOGGLE
+=================================================== */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+
+/* ===================================================
+  FILTER SECTIONS  — FIXED
+=================================================== */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Update active state
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const region = btn.dataset.filter;
+    let visibleCount = 0;
+
+    document.querySelectorAll('.gallery-section').forEach(sec => {
+      const match = region === 'all' || sec.dataset.region === region;
+      if (match) {
+        sec.classList.remove('hidden');
+        visibleCount++;
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+
+    // Show empty state if nothing visible
+    document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+  });
+});
+
+
+/* ===================================================
+  SCROLL ANIMATIONS (IntersectionObserver)
+  Sections are visible by default; this adds a
+  nice fade-in as they scroll into view.
+=================================================== */
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate-in');
+      entry.target.classList.remove('will-animate');
+      sectionObserver.unobserve(entry.target); // animate once
+    }
+  });
+}, { threshold: 0.06 });
+
+document.querySelectorAll('.gallery-section').forEach(sec => {
+  sec.classList.add('will-animate');
+  sectionObserver.observe(sec);
+});
+
+
+/* ===================================================
+  LIGHTBOX
+=================================================== */
+let allImages = [];
+let currentIndex = 0;
+
+function buildImageList(clickedCard) {
+  allImages = [];
+  currentIndex = 0;
+  let idx = 0;
+  document.querySelectorAll('.gallery-section:not(.hidden)').forEach(sec => {
+    sec.querySelectorAll('.photo-card').forEach(card => {
+      const img = card.querySelector('img');
+      allImages.push({ src: img.src, alt: img.alt });
+      if (card === clickedCard) currentIndex = idx;
+      idx++;
+    });
+  });
+}
+
+function openLightbox(card) {
+  buildImageList(card);
+  showLightboxImage(currentIndex);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLightboxImage(idx) {
+  if (!allImages.length) return;
+  idx = ((idx % allImages.length) + allImages.length) % allImages.length;
+  currentIndex = idx;
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-caption');
+  const lbCnt = document.getElementById('lb-counter');
+
+  lbImg.style.opacity = '0';
+  setTimeout(() => {
+    lbImg.src = allImages[idx].src;
+    lbImg.alt = allImages[idx].alt;
+    lbCap.textContent = allImages[idx].alt;
+    lbCnt.textContent = `${idx + 1} / ${allImages.length}`;
+    lbImg.style.opacity = '1';
+  }, 150);
+}
+
+function lightboxNav(dir) {
+  showLightboxImage(currentIndex + dir);
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Click backdrop to close
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lightboxNav(1);
+  else if (e.key === 'ArrowLeft') lightboxNav(-1);
+  else if (e.key === 'Escape') closeLightbox();
+});
+
+// Touch swipe support for lightbox
+let touchStartX = 0;
+document.getElementById('lightbox').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById('lightbox').addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) lightboxNav(diff > 0 ? 1 : -1);
+}, { passive: true });
+
+
+/* ===================================================
+  DRAG TO SCROLL — PHOTO ROWS
+=================================================== */
+document.querySelectorAll('.photo-row').forEach(row => {
+  let isDown = false, startX, scrollLeft;
+
+  row.addEventListener('mousedown', e => {
+    // Don't activate drag on photo card clicks
+    if (e.target.closest('.photo-card')) {
+      isDown = false;
+      return;
+    }
+    isDown = true;
+    row.classList.add('is-dragging');
+    startX = e.pageX - row.offsetLeft;
+    scrollLeft = row.scrollLeft;
+  });
+
+  row.addEventListener('mouseleave', () => {
+    isDown = false;
+    row.classList.remove('is-dragging');
+  });
+
+  row.addEventListener('mouseup', () => {
+    isDown = false;
+    row.classList.remove('is-dragging');
+  });
+
+  row.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - row.offsetLeft;
+    row.scrollLeft = scrollLeft - (x - startX) * 1.5;
+  });
+});
+
+
+/* ===================================================
+  SCROLL TO TOP BUTTON
+=================================================== */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  if (window.scrollY > 300) btn.classList.add('show');
+  else btn.classList.remove('show');
+}, { passive: true });
+
+</script>
+</body>
+</html>

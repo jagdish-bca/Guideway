@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuideWay — Destinations</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/destination.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar-custom" id="navbar">
+  <a href="index.php" class="navbar-brand-logo">
+    <div class="brand-icon">🌐</div>
+    <span class="brand-text">Guide<span>Way</span></span>
+  </a>
+
+  <!-- Desktop Search -->
+  <form class="search-form" method="POST" action="info.php">
+    <input type="text" name="search_p" placeholder="Search destinations...">
+    <button class="search-btn" type="submit"><i class="bi bi-search"></i></button>
+  </form>
+
+  <!-- Desktop Nav Links -->
+  <ul class="nav-links">
+    <li><a href="index.php">Home</a></li>
+    <li class="active"><a href="destination.html">Destination</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li id="nav-auth-btn"></li>
+  </ul>
+
+  <!-- Hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.php"><i class="bi bi-house me-2"></i>Home</a>
+  <a href="destination.html"><i class="bi bi-compass me-2"></i>Destination</a>
+  <a href="gallery.html"><i class="bi bi-images me-2"></i>Gallery</a>
+  <a href="feedback.html"><i class="bi bi-chat-dots me-2"></i>Feedback</a>
+  <a href="#" id="mobile-auth-btn" style="color: #f4a826; font-weight:600;"></a>
+</div>
+
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="page-hero-tag">🗺 All Destinations</div>
+  <h1>Popular <span>Destinations</span><br>in Nepal</h1>
+  <p>Discover the beauty of Nepal's seven provinces — from icy peaks to warm plains.</p>
+</section>
+
+
+<!-- ===== FILTER BAR ===== -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards(this, 'all')">All</button>
+  <button class="filter-btn" onclick="filterCards(this, 'mountain')">🏔 Mountains</button>
+  <button class="filter-btn" onclick="filterCards(this, 'heritage')">🏛 Heritage</button>
+  <button class="filter-btn" onclick="filterCards(this, 'nature')">🌿 Nature</button>
+  <button class="filter-btn" onclick="filterCards(this, 'spiritual')">🙏 Spiritual</button>
+</div>
+
+
+<!-- ===== DESTINATIONS GRID ===== -->
+<section class="destinations-section">
+  <div class="dest-grid" id="destGrid">
+
+    <!-- Kathmandu -->
+    <div class="dest-card fade-in" data-category="heritage">
+      <img src="images/destination/ktm3.jpg" alt="Kathmandu">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">01</div>
+      <div class="dest-info">
+        <div class="dest-name">Kathmandu</div>
+        <div class="dest-region">Bagmati Province · Cultural Capital</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Kathmandu" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sudurpaschim -->
+    <div class="dest-card fade-in" data-category="nature">
+      <img src="images/destination/khaptad3.jpg" alt="Sudurpaschim">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">02</div>
+      <div class="dest-info">
+        <div class="dest-name">Sudurpaschim</div>
+        <div class="dest-region">Far-Western Province · Khaptad Region</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Sudurpaschim" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Karnali -->
+    <div class="dest-card fade-in" data-category="nature">
+      <img src="images/destination/rara2.jpg" alt="Karnali">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">03</div>
+      <div class="dest-info">
+        <div class="dest-name">Karnali</div>
+        <div class="dest-region">Karnali Province · Rara Lake</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Karnali" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lumbini -->
+    <div class="dest-card fade-in" data-category="spiritual">
+      <img src="images/destination/lumbini3.jpg" alt="Lumbini">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">04</div>
+      <div class="dest-info">
+        <div class="dest-name">Lumbini</div>
+        <div class="dest-region">Lumbini Province · Birthplace of Buddha</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Lumbini" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Koshi -->
+    <div class="dest-card fade-in" data-category="nature">
+      <img src="images/destination/koshi1.jpg" alt="Koshi">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">05</div>
+      <div class="dest-info">
+        <div class="dest-name">Koshi</div>
+        <div class="dest-region">Koshi Province · Eastern Nepal</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Koshi" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gandaki -->
+    <div class="dest-card fade-in" data-category="spiritual">
+      <img src="images/destination/manakamana2.jpg" alt="Gandaki">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">06</div>
+      <div class="dest-info">
+        <div class="dest-name">Gandaki</div>
+        <div class="dest-region">Gandaki Province · Manakamana</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Gandaki" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bagmati -->
+    <div class="dest-card fade-in" data-category="heritage">
+      <img src="images/destination/kalinchowk1.jpg" alt="Bagmati">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">07</div>
+      <div class="dest-info">
+        <div class="dest-name">Bagmati</div>
+        <div class="dest-region">Bagmati Province · Kalinchowk</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Bagmati" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chitwan -->
+    <div class="dest-card fade-in" data-category="nature">
+      <img src="images/destination/chitwan1.jpg" alt="Chitwan">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">08</div>
+      <div class="dest-info">
+        <div class="dest-name">Chitwan</div>
+        <div class="dest-region">Bagmati Province · National Park</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Chitwan" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sagarmatha -->
+    <div class="dest-card fade-in" data-category="mountain">
+      <img src="images/destination/sagarmatha1.jpg" alt="Sagarmatha">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">09</div>
+      <div class="dest-info">
+        <div class="dest-name">Sagarmatha</div>
+        <div class="dest-region">Koshi Province · Everest Region</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Sagarmatha" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Janaki -->
+    <div class="dest-card fade-in" data-category="spiritual">
+      <img src="images/destination/janaki2.jpg" alt="Janaki">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">10</div>
+      <div class="dest-info">
+        <div class="dest-name">Janaki</div>
+        <div class="dest-region">Madhesh Province · Janakpur</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Janaki" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pokhara -->
+    <div class="dest-card fade-in" data-category="mountain">
+      <img src="images/destination/pokhara1.jpg" alt="Pokhara">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">11</div>
+      <div class="dest-info">
+        <div class="dest-name">Pokhara</div>
+        <div class="dest-region">Gandaki Province · Lake City</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Pokhara" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Birgunj -->
+    <div class="dest-card fade-in" data-category="heritage">
+      <img src="images/destination/birgunj2.jpg" alt="Birgunj">
+      <div class="dest-overlay"></div>
+      <div class="dest-num">12</div>
+      <div class="dest-info">
+        <div class="dest-name">Birgunj</div>
+        <div class="dest-region">Madhesh Province · Trade Hub</div>
+        <div class="dest-visit-form">
+          <form method="POST" action="info.php">
+            <button type="submit" name="Birgunj" class="dest-visit-btn">
+              Explore <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand">Guide<span>Way</span></div>
+        <p class="footer-tagline">Your trusted companion for exploring Nepal's wonders.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/" class="social-link" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" class="social-link" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/" class="social-link" target="_blank"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff; margin-bottom:16px; font-family:'Playfair Display',serif;">Quick Links</h5>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="index.php" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Home</a>
+          <a href="destination.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Destinations</a>
+          <a href="gallery.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Gallery</a>
+          <a href="feedback.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Feedback</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff; margin-bottom:16px; font-family:'Playfair Display',serif;">Contact Us</h5>
+        <div class="contact-info">
+          <p>Ishwor Bist — <a href="/cdn-cgi/l/email-protection#0d647e657a627f6f647e7934344d6a606c6461236e6260"><span class="__cf_email__" data-cfemail="1c756f746b736e7e756f6825255c7b717d7570327f7371">ishworbist99@gmail.com</span></a></p>
+          <p>Jagdish Bhatt — <a href="/cdn-cgi/l/email-protection#4c262d2b28253f242e242d38387d787c0c2b212d2520622f2321"><span class="__cf_email__" data-cfemail="dbb1babcbfb2a8b3b9b3baafafeaefeb9bbcb6bab2b7f5b8b4b6">jagdishbhatt140@gmail.com</span></a></p>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2025 GuideWay. All rights reserved.</span>
+      <span>Made with ❤️ for Nepal</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ===== AUTH STATE =====
+  function isLoggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true'; 
+  }
+
+  function logout() {
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('username');
+    window.location.href = 'logout.php';
+  }
+
+  function renderAuthBtn() {
+    const desktopBtn = document.getElementById('nav-auth-btn');
+    const mobileBtn  = document.getElementById('mobile-auth-btn');
+    const signinUrl  = 'signin.php?redirect=destination.html';
+
+    if (isLoggedIn()) {
+      const user = sessionStorage.getItem('username') || '';
+      desktopBtn.innerHTML = `
+        <span style="color:rgba(255,255,255,0.55);font-size:0.82rem;margin-right:6px;">
+          <i class="bi bi-person-check" style="color:var(--accent);"></i> ${user}
+        </span>
+        <a href="#" class="btn-auth" onclick="logout(); return false;">
+          <i class="bi bi-box-arrow-right" style="margin-right:5px;"></i>Logout
+        </a>`;
+      mobileBtn.innerHTML = `<i class="bi bi-box-arrow-right me-2"></i>Logout`;
+      mobileBtn.onclick = function(e){ e.preventDefault(); logout(); };
+    } else {
+      desktopBtn.innerHTML = `<a href="${signinUrl}" class="btn-auth">
+        <i class="bi bi-person" style="margin-right:5px;"></i>Sign In
+      </a>`;
+      mobileBtn.innerHTML = `<i class="bi bi-person me-2"></i>Sign In`;
+      mobileBtn.href = signinUrl;
+    }
+  }
+
+  renderAuthBtn();
+
+  // ===== MOBILE MENU =====
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  // ===== FILTER =====
+  function filterCards(btn, category) {
+    // Update button states
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Filter cards
+    document.querySelectorAll('.dest-card').forEach(card => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.style.transition = 'opacity 0.35s, transform 0.35s';
+      if (match) {
+        card.style.opacity = '1';
+        card.style.transform = '';
+        card.style.display = '';
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          if (card.dataset.category !== category && category !== 'all') {
+            card.style.display = 'none';
+          }
+        }, 350);
+      }
+    });
+  }
+
+  // ===== SCROLL FADE IN =====
+  // Use IntersectionObserver to animate cards as they enter viewport
+  // Fallback: if observer not supported, make all cards visible immediately
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger each card slightly
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-in').forEach(card => observer.observe(card));
+  } else {
+    // Fallback for older browsers
+    document.querySelectorAll('.fade-in').forEach(card => card.classList.add('visible'));
+  }
+
+</script>
+
+</body>
+</html>

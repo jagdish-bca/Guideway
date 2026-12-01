@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuideWay — Feedback</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link  rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar-custom" id="navbar">
+  <a href="index.php" class="navbar-brand-logo">
+    <div class="brand-icon">🌐</div>
+    <span class="brand-text">Guide<span>Way</span></span>
+  </a>
+
+  <form class="search-form" method="POST" action="info.php">
+    <input type="text" name="search_p" placeholder="Search destinations...">
+    <button class="search-btn" type="submit"><i class="bi bi-search"></i></button>
+  </form>
+
+  <ul class="nav-links">
+    <li><a href="index.php">Home</a></li>
+    <li><a href="destination.html">Destination</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li class="active"><a href="feedback.html">Feedback</a></li>
+    <li id="nav-auth-btn"></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.php"><i class="bi bi-house me-2"></i>Home</a>
+  <a href="destination.html"><i class="bi bi-compass me-2"></i>Destination</a>
+  <a href="gallery.html"><i class="bi bi-images me-2"></i>Gallery</a>
+  <a href="feedback.html"><i class="bi bi-chat-dots me-2"></i>Feedback</a>
+  <a href="#" id="mobile-auth-btn" style="color: #f4a826; font-weight:600;"></a>
+</div>
+
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="page-hero-tag">💬 Share Your Experience</div>
+  <h1>We Value Your<br><span>Feedback</span></h1>
+  <p>Help us improve GuideWay by sharing your thoughts and travel experience.</p>
+</section>
+
+
+<!-- ===== FEEDBACK SECTION ===== -->
+<div class="feedback-section">
+
+  <!-- Left info cards -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-icon"><i class="bi bi-shield-check"></i></div>
+      <div class="info-text">
+        <h4>Safe & Private</h4>
+        <p>Your feedback is confidential and used only to improve our service.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="bi bi-lightning-charge"></i></div>
+      <div class="info-text">
+        <h4>Quick Response</h4>
+        <p>Our team reads every submission and responds within 48 hours.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="bi bi-heart"></i></div>
+      <div class="info-text">
+        <h4>Made for Travelers</h4>
+        <p>Your insights shape better travel experiences for everyone in Nepal.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="bi bi-envelope"></i></div>
+      <div class="info-text">
+        <h4>Contact Us</h4>
+        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="721b011a051d00101b01064b4b32151f131b1e5c111d1f">jagdishbhatt140@gmail.com</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93f9f2f4f7fae0fbf1fbf2e7e7a2a7a3d3f4fef2faffbdf0fcfe">ishworbist99@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guest wall — shown if not logged in -->
+  <div class="form-card" id="guestWall" style="display:none; text-align:center; padding:50px 36px;">
+    <div style="width:70px;height:70px;background:rgba(244,168,38,0.12);border:2px solid rgba(244,168,38,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;color:var(--accent);">
+      <i class="bi bi-lock-fill"></i>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.5rem;margin-bottom:10px;">Sign in to give feedback</h3>
+    <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:28px;max-width:300px;margin-left:auto;margin-right:auto;">Only registered users can submit feedback. It takes less than a minute to sign up.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="signin.php?redirect=feedback.html" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#000;font-weight:700;font-size:0.9rem;padding:11px 24px;border-radius:50px;text-decoration:none;transition:0.3s;" onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--accent)'">
+        <i class="bi bi-box-arrow-in-right"></i> Sign In
+      </a>
+      <a href="signup.html" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:0.9rem;padding:11px 24px;border-radius:50px;text-decoration:none;transition:0.3s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='rgba(255,255,255,0.7)'">
+        <i class="bi bi-person-plus"></i> Create Account
+      </a>
+    </div>
+  </div>
+
+  <!-- Actual form — shown only when logged in -->
+  <div class="form-card" id="feedbackFormWrap" style="display:none;">
+    <div class="form-card-header">
+      <div class="tag">Feedback Form</div>
+      <h2>Tell us what you think</h2>
+      <p>Fill in the form below — it takes less than a minute.</p>
+    </div>
+
+    <form name="feedbackForm" method="POST" action="feedback.php" id="feedbackForm" novalidate>
+
+      <!-- Name -->
+      <div class="field-group">
+        <label>Full Name <span>*</span></label>
+        <div class="field-wrap">
+          <i class="bi bi-person field-icon"></i>
+          <input type="text" name="name" id="nameInput" class="field-input" placeholder="e.g. Ram Bahadur" required>
+        </div>
+        <div class="error-msg" id="nameError">Please enter your name.</div>
+      </div>
+
+      <!-- Email -->
+      <div class="field-group">
+        <label>Email Address <span>*</span></label>
+        <div class="field-wrap">
+          <i class="bi bi-envelope field-icon"></i>
+          <input type="email" name="email" id="emailInput" class="field-input" placeholder="e.g. ram@example.com" required>
+        </div>
+        <div class="error-msg" id="emailError">Please enter a valid email address.</div>
+      </div>
+
+      <!-- Star rating -->
+      <div class="field-group">
+        <label>Overall Experience</label>
+        <div class="stars-wrap" id="starsWrap">
+          <button type="button" class="star-btn" data-val="1">★</button>
+          <button type="button" class="star-btn" data-val="2">★</button>
+          <button type="button" class="star-btn" data-val="3">★</button>
+          <button type="button" class="star-btn" data-val="4">★</button>
+          <button type="button" class="star-btn" data-val="5">★</button>
+        </div>
+        <input type="hidden" name="rating" id="ratingInput" value="0">
+      </div>
+
+      <!-- Feedback -->
+      <div class="field-group">
+        <label>Your Feedback <span>*</span></label>
+        <div class="field-wrap textarea-wrap">
+          <i class="bi bi-chat-left-text field-icon"></i>
+          <textarea name="feedbk" id="feedbackInput" class="field-input" placeholder="Share your experience — what did you love? What can we improve?" rows="5" required></textarea>
+        </div>
+        <div class="error-msg" id="feedbackError">Please write your feedback before submitting.</div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="submit-btn" name="submit">
+        <i class="bi bi-send"></i> Submit Feedback
+      </button>
+
+      <!-- Success toast -->
+      <div class="toast-msg" id="toastMsg">
+        <i class="bi bi-check-circle-fill" style="color:var(--accent); font-size:1.2rem;"></i>
+        Thank you! Your feedback has been received.
+      </div>
+
+    </form>
+  </div><!-- /#feedbackFormWrap -->
+
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand">Guide<span>Way</span></div>
+        <p class="footer-tagline">Your trusted companion for exploring Nepal's wonders.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/" class="social-link" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" class="social-link" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://twitter.com/" class="social-link" target="_blank"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff; margin-bottom:16px; font-family:'Playfair Display',serif;">Quick Links</h5>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="index.php" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Home</a>
+          <a href="destination.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Destinations</a>
+          <a href="gallery.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Gallery</a>
+          <a href="feedback.html" style="color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.9rem;" onmouseover="this.style.color='#f4a826'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Feedback</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 style="color:#fff; margin-bottom:16px; font-family:'Playfair Display',serif;">Contact Us</h5>
+        <div class="contact-info">
+          <p>Ishwor Bist — <a href="/cdn-cgi/l/email-protection#f1988299869e8393988285c8c8b1969c90989ddf929e9c"><span class="__cf_email__" data-cfemail="8ee7fde6f9e1fcece7fdfab7b7cee9e3efe7e2a0ede1e3">ishworbist99@gmail.com</span></a></p>
+          <p>Jagdish Bhatt — <a href="/cdn-cgi/l/email-protection#fc969d9b98958f949e949d8888cdc8ccbc9b919d9590d29f9391"><span class="__cf_email__" data-cfemail="7e141f191a170d161c161f0a0a4f4a4e3e19131f1712501d1113">jagdishbhatt140@gmail.com</span></a></p>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2025 GuideWay. All rights reserved.</span>
+      <span>Made with ❤️ for Nepal</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ===== AUTH =====
+  function isLoggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true'; 
+  }
+
+  function logout() {
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('username');
+    window.location.href = 'logout.php';
+  }
+
+  function renderAuthBtn() {
+    const d = document.getElementById('nav-auth-btn');
+    const m = document.getElementById('mobile-auth-btn');
+    const signinUrl = 'signin.php?redirect=feedback.html';
+    if (isLoggedIn()) {
+      const user = sessionStorage.getItem('username') || '';
+      d.innerHTML = `<span style="color:rgba(255,255,255,0.55);font-size:0.82rem;margin-right:6px;"><i class="bi bi-person-check" style="color:var(--accent);"></i> ${user}</span><a href="#" class="btn-auth" onclick="logout();return false;"><i class="bi bi-box-arrow-right" style="margin-right:5px;"></i>Logout</a>`;
+      m.innerHTML = `<i class="bi bi-box-arrow-right me-2"></i>Logout`;
+      m.onclick = e => { e.preventDefault(); logout(); };
+    } else {
+      d.innerHTML = `<a href="${signinUrl}" class="btn-auth"><i class="bi bi-person" style="margin-right:5px;"></i>Sign In</a>`;
+      m.innerHTML = `<i class="bi bi-person me-2"></i>Sign In`;
+      m.href = signinUrl;
+    }
+  }
+  renderAuthBtn();
+
+  // ===== MOBILE MENU =====
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  // ===== FEEDBACK ACCESS GATE =====
+  // Show form to logged-in users, show sign-in wall to guests
+  function initFeedbackGate() {
+    const guestWall      = document.getElementById('guestWall');
+    const feedbackWrap   = document.getElementById('feedbackFormWrap');
+    if (isLoggedIn()) {
+      guestWall.style.display    = 'none';
+      feedbackWrap.style.display = '';
+    } else {
+      guestWall.style.display    = '';
+      feedbackWrap.style.display = 'none';
+    }
+  }
+  initFeedbackGate();
+
+  // ===== STAR RATING =====
+  const stars = document.querySelectorAll('.star-btn');
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('mouseenter', () => {
+      const val = +star.dataset.val;
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= val));
+    });
+
+    star.addEventListener('mouseleave', () => {
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= selectedRating));
+    });
+
+    star.addEventListener('click', () => {
+      selectedRating = +star.dataset.val;
+      document.getElementById('ratingInput').value = selectedRating;
+      stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= selectedRating));
+    });
+  });
+
+  // ===== FORM VALIDATION =====
+  document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+    let valid = true;
+
+    const name = document.getElementById('nameInput');
+    const email = document.getElementById('emailInput');
+    const fb = document.getElementById('feedbackInput');
+
+    // Name
+    if (!name.value.trim()) {
+      name.classList.add('invalid');
+      document.getElementById('nameError').classList.add('show');
+      valid = false;
+    } else {
+      name.classList.remove('invalid');
+      document.getElementById('nameError').classList.remove('show');
+    }
+
+    // Email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.value.trim())) {
+      email.classList.add('invalid');
+      document.getElementById('emailError').classList.add('show');
+      valid = false;
+    } else {
+      email.classList.remove('invalid');
+      document.getElementById('emailError').classList.remove('show');
+    }
+
+    // Feedback
+    if (!fb.value.trim()) {
+      fb.classList.add('invalid');
+      document.getElementById('feedbackError').classList.add('show');
+      valid = false;
+    } else {
+      fb.classList.remove('invalid');
+      document.getElementById('feedbackError').classList.remove('show');
+    }
+
+    if (!valid) {
+      e.preventDefault();
+      return;
+    }
+
+    // Optional UI feedback (form will still submit normally)
+    const toast = document.getElementById('toastMsg');
+    if (toast) {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  });
+</script>
+</body>
+</html>
